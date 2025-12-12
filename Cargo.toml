@@ -15,15 +15,16 @@ notification = ["libnotify"]
 
 [dependencies]
 argparse = "0.2.2"
-chrono = "*"
+chrono = "0.4"
 deco = "0.2"
 enclose = "*"
 errno = "*"
-failure = "*"
+anyhow = "1.0"
+thiserror = "1.0"
 if-let-return = "*"
 libc = "*"
 libnotify = { version = "*", optional = true }
-signal-hook = "0.1"
+signal-hook = "0.3"
 
 [dependencies.patrol]
 git = "https://github.com/anekos/patrol.git"

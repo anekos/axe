@@ -123,7 +123,7 @@ fn make_command(option: &AppOption, changed: Option<PathBuf>) -> AppResult<Optio
             if let Some(at) = kv.find('=') {
                 envs.push((&kv[0 .. at], &kv[at + 1 .. ]));
             } else {
-                envs.push((&kv, ""));
+                envs.push((kv, ""));
             }
         }
 

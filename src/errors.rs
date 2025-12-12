@@ -1,48 +1,29 @@
 
 use std::path::PathBuf;
 
-use failure::Fail;
-
-
+use thiserror::Error;
 
 pub type AppResult<T> = Result<T, AppError>;
 pub type AppResultU = Result<(), AppError>;
 
-
-
-#[derive(Fail, Debug)]
+#[derive(Error, Debug)]
 pub enum AppError {
-    #[fail(display = "{}", 0)]
-    Errno(errno::Errno),
-    #[fail(display = "File path encoding error")]
+    #[error("{0}")]
+    Errno(#[from] errno::Errno),
+    #[error("File path encoding error")]
     FilepathEncoding,
-    #[fail(display = "Invalid argument")]
+    #[error("Invalid argument")]
     InvalidArgument,
-    #[fail(display = "Placeholder index is out of range: `%{}`", 0)]
+    #[error("Placeholder index is out of range: `%{0}`")]
     InvalidPosition(usize),
-    #[fail(display = "IO Error: {}", 0)]
-    Io(std::io::Error),
-    #[fail(display = "Not enough arguments")]
+    #[error("IO Error: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("Not enough arguments")]
     NotEnoughArguments,
-    #[fail(display = "Invalid number: {}", 0)]
-    NumberFormat(std::num::ParseIntError),
-    #[fail(display = "Target not found: {:?}", 0)]
+    #[error("Invalid number: {0}")]
+    NumberFormat(#[from] std::num::ParseIntError),
+    #[error("Target not found: {0:?}")]
     TargetNotFound(PathBuf),
-    #[fail(display = "Invalid UTF-8: {}", 0)]
-    Utf8(std::string::FromUtf8Error),
+    #[error("Invalid UTF-8: {0}")]
+    Utf8(#[from] std::string::FromUtf8Error),
 }
-
-
-macro_rules! define_error {
-    ($source:ty, $kind:ident) => {
-        impl From<$source> for AppError {
-            fn from(error: $source) -> AppError {
-                AppError::$kind(error)
-            }
-        }
-    }
-}
-
-define_error!(std::io::Error, Io);
-define_error!(std::num::ParseIntError, NumberFormat);
-define_error!(std::string::FromUtf8Error, Utf8);
