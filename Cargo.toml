@@ -28,7 +28,7 @@ signal-hook = "0.3"
 
 [dependencies.patrol]
 git = "https://github.com/anekos/patrol.git"
-rev = "d76e38dc5e504f2e15ef4e4f5d4f99c7c4bc7122"
+rev = "0f85f49cd3c02e024dfe9b434d0b84b8c8295ed4"
 
 [dev-dependencies.cargo-husky]
 version = "1"
