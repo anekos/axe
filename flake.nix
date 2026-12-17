@@ -17,8 +17,8 @@
           cargoLock = {
             lockFile = ./Cargo.lock;
             outputHashes = {
-              "patrol-0.3.0" =
-                "sha256-bBqmg+dNc57Nnu22R38FS1sI164uJkfdagnH6mf5oOk=";
+              "patrol-0.4.0" =
+                "sha256-6tHdMJgMLvE4kZa2II2jbsm4ZDUq8Jekiylhi6Bs6dk=";
             };
           };
           cargoBuildFlags = [ "--locked" ];
